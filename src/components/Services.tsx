@@ -7,7 +7,7 @@ export const SERVICES = [
     num: '01 / Marketing',
     title: 'Business Websites',
     desc: 'Professional marketing sites, landing pages, and portfolios. Clean design, fast performance, built to convert.',
-    price: 'From $500',
+    price: 'From $750',
     slug: 'business-websites',
   },
   {
@@ -15,7 +15,7 @@ export const SERVICES = [
     num: '02 / Software',
     title: 'Web Applications',
     desc: 'Custom apps with user accounts, databases, and business logic. Booking systems to client portals to internal tools.',
-    price: 'From $2,500',
+    price: 'From $8,000',
     slug: 'web-applications',
   },
   {
@@ -39,15 +39,15 @@ export const SERVICES = [
     num: '05 / Reach',
     title: 'Bilingual Sites',
     desc: 'English and Spanish localization built in from day one. Reach broader markets with professional translations.',
-    price: '+$500 add-on',
+    price: '+$400 add-on',
     slug: 'bilingual-sites',
   },
   {
     img: 6,
     num: '06 / Aftercare',
-    title: 'Ongoing Support',
-    desc: 'Monthly retainers for updates, maintenance, hosting management, and priority support. Sharp and current.',
-    price: '$200–$500 / mo',
+    title: 'Ongoing Care',
+    desc: 'Monthly care plans for updates, maintenance, hosting management, and priority support. Sharp and current.',
+    price: '$75–$300 / mo',
     slug: 'ongoing-support',
   },
 ]

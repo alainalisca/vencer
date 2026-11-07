@@ -1,9 +1,11 @@
 import Link from 'next/link'
+import HeroCanvas from './HeroCanvas'
 
 export default function Hero() {
   return (
     <section className="hero-vc">
       <div className="hero-bg" aria-hidden="true"></div>
+      <HeroCanvas className="fx-canvas" />
       <div className="hero-grain" aria-hidden="true"></div>
       <div className="container-vc hero-inner">
         <span className="eyebrow hero-eyebrow">Studio &nbsp;/&nbsp; Est. 2025</span>

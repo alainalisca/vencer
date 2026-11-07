@@ -8,16 +8,41 @@ import Reveal from '@/components/Reveal'
 
 export const metadata: Metadata = {
   title: 'Pricing',
-  description: 'Transparent rates for custom websites and web applications. No discovery-call gatekeeping on price.',
+  description: 'Transparent rates for custom websites and web applications. Fixed scope, fixed price, no discovery-call gatekeeping.',
 }
+
+const CARE = [
+  {
+    label: 'Basic',
+    title: 'Care · Basic',
+    amt: '$75',
+    unit: '/ mo',
+    desc: 'Hosting, security patches, uptime monitoring, and small text or image edits each month. The essentials, handled.',
+  },
+  {
+    label: 'Plus · popular',
+    title: 'Care · Plus',
+    amt: '$150',
+    unit: '/ mo',
+    desc: 'Everything in Basic, plus regular content updates and priority turnaround on your requests.',
+    featured: true,
+  },
+  {
+    label: 'Pro',
+    title: 'Care · Pro',
+    amt: '$300',
+    unit: '/ mo',
+    desc: 'Everything in Plus, plus monthly improvements and a quarterly performance & analytics check-in.',
+  },
+]
 
 const INCLUDED = [
   { title: 'Work-for-hire IP assignment', body: 'You own the code, the design, the content, and the rights — no questions, no carve-outs, no licensing fees.' },
   { title: 'Source code & deployment access', body: 'You get the GitHub repo, the Vercel project, the domain registrar credentials. If we ever part ways, you walk with everything.' },
-  { title: 'Written scope & fixed price', body: 'The scope of work and the price are signed before development starts. Any changes are documented and re-priced as a change order.' },
-  { title: 'Pre-launch review window', body: 'Two rounds of revisions on staging before launch. Most projects need one; the second is your safety net.' },
+  { title: 'Fixed scope & fixed price', body: 'The scope of work and the price are signed before development starts. Anything new is a change order, quoted and approved before I build it.' },
+  { title: 'Pre-launch review window', body: 'Revision rounds on staging before launch — one on a landing site, two on larger builds. Most projects need fewer.' },
   { title: '30 days of post-launch fixes', body: 'Anything that breaks because of how it was built is fixed at no charge for 30 days after launch.' },
-  { title: 'Bilingual capability', body: 'EN/ES communication and copy review at no upcharge. Full bilingual site builds run +$500 to base scope.' },
+  { title: 'Bilingual capability', body: 'EN/ES communication and copy review at no upcharge. Full bilingual site builds run +$400 to base scope.' },
 ]
 
 export default function PricingPage() {
@@ -29,7 +54,7 @@ export default function PricingPage() {
         bgImage="https://images.unsplash.com/photo-1517502884422-41eaead166d4?w=2000&q=70&auto=format&fit=crop"
         eyebrow="Transparent Rates"
         title={<>No discovery-call gatekeeping.<br /><em>Prices listed.</em></>}
-        lead={<>Final scope is set in writing before any work starts. These are starting ranges based on past projects — your number lands somewhere in here once we&apos;ve talked through what you actually need.</>}
+        lead={<>Fixed scope, fixed price, signed before any work starts. These are starting points based on past projects — your number lands once we&apos;ve talked through what you actually need.</>}
         crumbs={[{ label: 'Home', href: '/' }, { label: 'Pricing' }]}
       />
 
@@ -37,7 +62,25 @@ export default function PricingPage() {
         <div className="container-vc">
           <Pricing />
 
-          <Reveal className="pricing-includes">
+          <Reveal style={{ marginTop: 72, maxWidth: 640 }}>
+            <span className="eyebrow">Care plans</span>
+            <h2 style={{ marginTop: 14 }}>Keep it sharp after launch.</h2>
+            <p className="muted" style={{ marginTop: 16 }}>
+              Every build can roll into a monthly plan, so updates, patches, and small changes have a home instead of piling up — or landing on you. Month-to-month, cancel anytime.
+            </p>
+          </Reveal>
+          <Reveal stagger as="div" className="care-grid" style={{ marginTop: 28 }}>
+            {CARE.map((c) => (
+              <div key={c.title} className={`price-card ${c.featured ? 'featured' : ''}`}>
+                <span className="label">{c.label}</span>
+                <h3>{c.title}</h3>
+                <div className="amt">{c.amt}<span className="unit">{c.unit}</span></div>
+                <p>{c.desc}</p>
+              </div>
+            ))}
+          </Reveal>
+
+          <Reveal className="pricing-includes" style={{ marginTop: 70 }}>
             <h3>What every engagement includes — at no extra charge.</h3>
             <div className="pricing-includes-grid">
               {INCLUDED.map((it) => (
@@ -57,13 +100,16 @@ export default function PricingPage() {
                 <strong>Why a range and not a fixed price?</strong> Because every project is different in scope. The range is honest. Once we talk through what you actually need, the proposal is a single number, in writing, before any work starts.
               </p>
               <p className="muted">
-                <strong>Is the discovery call free?</strong> The first 30-minute conversation is free. Detailed scoping for a Tier 02 web application engagement is a paid discovery — typically a few hundred dollars credited toward the build if you proceed.
+                <strong>What happens if the scope changes mid-project?</strong> The scope and price are fixed in writing before I start. Anything new that comes up after that is a change order — quoted and approved before I build it — so the number we agreed on stays the number you pay.
               </p>
               <p className="muted">
-                <strong>Can I pay in installments?</strong> Tier 01 projects are paid in two installments (50% to start, 50% on launch). Tier 02 projects are typically paid in three or four milestones. Tier 04 retainers are billed monthly in advance.
+                <strong>Is the discovery call free?</strong> The first 30-minute conversation is free. Detailed scoping for a web application is a paid discovery — typically $1,000–$1,500, credited toward the build if you proceed.
               </p>
               <p className="muted">
-                <strong>What if my project doesn&apos;t fit any of these tiers?</strong> Talk to me anyway. The categories are how most projects shake out, not a wall.
+                <strong>Can I pay in installments?</strong> Smaller projects are paid in two installments — 50% to start, 50% on launch. Web applications are split across milestones. Care plans are billed monthly in advance. If spreading a fixed price out makes it easier, ask — payment plans are available.
+              </p>
+              <p className="muted">
+                <strong>What if my project doesn&apos;t fit any of these?</strong> Talk to me anyway. The categories are how most projects shake out, not a wall.
               </p>
             </Reveal>
           </div>

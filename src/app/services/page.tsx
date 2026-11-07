@@ -32,7 +32,7 @@ const DETAILS: Record<string, {
       'Basic SEO (meta tags, sitemap, structured data)',
       'Deployed on Vercel with custom domain & HTTPS',
     ],
-    meta: { startsAt: '$500', timeline: '2–4 weeks', bestFor: 'Solo professionals, small businesses' },
+    meta: { startsAt: '$750', timeline: '2–4 weeks', bestFor: 'Solo professionals, small businesses' },
     bgImage: 'https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=1400&q=72&auto=format&fit=crop',
   },
   'web-applications': {
@@ -46,7 +46,7 @@ const DETAILS: Record<string, {
       'Transactional email via Resend (receipts, password resets, etc.)',
       'Role-based access if you have multiple user types',
     ],
-    meta: { startsAt: '$2,500', timeline: '6–12 weeks', bestFor: 'Booking systems, client portals, internal tools' },
+    meta: { startsAt: '$8,000', timeline: '6–12 weeks', bestFor: 'Booking systems, client portals, internal tools' },
     bgImage: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1400&q=72&auto=format&fit=crop',
     reverse: true,
   },
@@ -73,7 +73,7 @@ const DETAILS: Record<string, {
       'Custom API integrations for niche software',
       'Webhooks, scheduled jobs, error monitoring',
     ],
-    meta: { pricing: '$50/hr or fixed quote', timeline: '1–4 weeks per integration', bestFor: 'Operations teams, agencies, automation' },
+    meta: { pricing: '$125/hr or fixed quote', timeline: '1–4 weeks per integration', bestFor: 'Operations teams, agencies, automation' },
     bgImage: 'https://images.unsplash.com/photo-1498409785966-ab341407de6e?w=1400&q=72&auto=format&fit=crop',
     reverse: true,
   },
@@ -87,7 +87,7 @@ const DETAILS: Record<string, {
       'Cultural localization, not just word-for-word translation',
       'Available as add-on to any other service',
     ],
-    meta: { addon: '+$500 to base scope', timeline: '+1–2 weeks', bestFor: 'Latin-American markets, US Hispanic audiences' },
+    meta: { addon: '+$400 to base scope', timeline: '+1–2 weeks', bestFor: 'Latin-American markets, US Hispanic audiences' },
     bgImage: 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=1400&q=72&auto=format&fit=crop',
   },
   'ongoing-support': {
@@ -101,7 +101,7 @@ const DETAILS: Record<string, {
       'Quarterly performance & SEO check-up',
       'Priority response window (24h business days)',
     ],
-    meta: { range: '$200–$500 / month', commitment: 'Month-to-month, cancel anytime', timeline: '—', bestFor: 'Sites that need to stay sharp without your time' },
+    meta: { range: '$75–$300 / month', commitment: 'Month-to-month, cancel anytime', timeline: '—', bestFor: 'Sites that need to stay sharp without your time' },
     bgImage: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1400&q=72&auto=format&fit=crop',
     reverse: true,
   },
@@ -209,7 +209,8 @@ export default function ServicesPage() {
               </ul>
 
               <div className="svc-meta-row">
-                <div className="meta"><span className="key">Hourly</span><span className="val">$75 / hour</span></div>
+                <div className="meta"><span className="key">Assessment</span><span className="val">$2,500–$5,000 fixed</span></div>
+                <div className="meta"><span className="key">Hourly</span><span className="val">$150 / hour</span></div>
                 <div className="meta"><span className="key">Project work</span><span className="val">Scoped after a paid discovery</span></div>
                 <div className="meta"><span className="key">Best for</span><span className="val">Solo professionals, small ops teams, legal practices</span></div>
               </div>

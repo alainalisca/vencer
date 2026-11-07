@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { ReactNode } from 'react'
+import HeroCanvas from './HeroCanvas'
 
 type Crumb = { label: string; href?: string }
 
@@ -15,6 +16,7 @@ export default function PageHeader({ bgImage, eyebrow, title, lead, crumbs }: Pa
   return (
     <section className="page-header">
       <div className="page-header-bg" aria-hidden="true" style={{ backgroundImage: `url('${bgImage}')` }}></div>
+      <HeroCanvas className="fx-canvas" density={0.7} />
       <div className="container-vc">
         {crumbs && crumbs.length > 0 && (
           <div className="breadcrumbs">

@@ -41,8 +41,8 @@ export default function FeaturedCallout() {
             </div>
             <div className="featured-meta">
               <div className="featured-price">
-                <span className="featured-price-amt">$75<span className="featured-price-unit">/hr</span></span>
-                <span className="featured-price-label">Or scoped per project after a paid discovery</span>
+                <span className="featured-price-amt">$2,500<span className="featured-price-unit">+</span></span>
+                <span className="featured-price-label">Fixed-scope Readiness Assessment ($2,500–$5,000), or $150/hr for build work</span>
               </div>
               <div className="featured-meta-divider"></div>
               <div className="featured-meta-list">
