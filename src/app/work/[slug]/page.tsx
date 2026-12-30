@@ -5,6 +5,10 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { CASE_STUDIES, getNextPrev } from '@/components/work-data'
 import { CONTENT } from '@/components/case-studies-content'
+import CaseReel from '@/components/CaseReel'
+
+// Unfinished copy is written in the content file as "[Replace with ...]". Never show it to visitors.
+const isPlaceholder = (s?: string) => !s || s.trim().startsWith('[')
 
 export function generateStaticParams() {
   return CASE_STUDIES.map((c) => ({ slug: c.slug }))
@@ -30,7 +34,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
   return (
     <main>
-      {content.draftBanner && (
+      {/* Reminder for local development only. It must never render on the live site. */}
+      {content.draftBanner && process.env.NODE_ENV !== 'production' && (
         <div className="draft-banner">DRAFT — Replace placeholder text and metrics with verified detail before publishing</div>
       )}
 
@@ -50,7 +55,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           <p className="lead">{content.lead}</p>
 
           <div className="cs-hero-meta">
-            {content.meta.map((m) => (
+            {content.meta.filter((m) => !isPlaceholder(m.val)).map((m) => (
               <div key={m.key} className="meta-cell">
                 <span className="key">{m.key}</span>
                 <span className="val">{m.val}</span>
@@ -75,10 +80,22 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           <span className="eyebrow">The approach</span>
           <h2 style={{ marginTop: 14 }}>{content.approach.title}</h2>
           {content.approach.body.map((p, i) => <p key={i}>{p}</p>)}
-          <div className="cs-figure" style={{ backgroundImage: `url('${meta.image}')` }}></div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="cs-figure" src={meta.image} alt={`${meta.title} home page`} loading="lazy" decoding="async" />
           <div className="cs-figure-caption">{content.approach.figureCaption}</div>
         </div>
       </section>
+
+      {/* Screens */}
+      {meta.reel && meta.reel.length > 0 && (
+        <section className="cs-section cs-section--reel">
+          <div className="container-vc">
+            <span className="eyebrow">Inside the build</span>
+            <h2 style={{ marginTop: 14 }}>{meta.reel.length === 1 ? 'A closer look.' : 'The parts worth a closer look.'}</h2>
+          </div>
+          <CaseReel frames={meta.reel} title={meta.title} />
+        </section>
+      )}
 
       {/* Stack */}
       <section className="cs-section dark">
@@ -103,10 +120,12 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           <ul>
             {content.outcome.bullets.map((b, i) => <li key={i}>{b}</li>)}
           </ul>
-          <div className="cs-quote">
-            &ldquo;{content.outcome.quote}&rdquo;
-            <span className="attrib">{content.outcome.quoteAttrib}</span>
-          </div>
+          {!isPlaceholder(content.outcome.quote) && (
+            <div className="cs-quote">
+              &ldquo;{content.outcome.quote}&rdquo;
+              {content.outcome.quoteAttrib && <span className="attrib">{content.outcome.quoteAttrib}</span>}
+            </div>
+          )}
           {meta.liveUrl && (
             <p style={{ marginTop: 32 }}>
               <a href={meta.liveUrl} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--teal)', textDecoration: 'underline', textUnderlineOffset: 4 }}>

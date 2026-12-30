@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import HeroCanvas from './HeroCanvas'
+import MagneticLink from './MagneticLink'
 
 export default function Hero() {
   return (
@@ -22,9 +23,9 @@ export default function Hero() {
           work-for-hire agreement — you own the code, the content, and the keys.
         </p>
         <div className="hero-cta-row">
-          <Link href="/contact" className="btn-vc btn-vc-teal">
+          <MagneticLink href="/contact" className="btn-vc btn-vc-teal">
             Start a Project <span className="arrow">→</span>
-          </Link>
+          </MagneticLink>
           <Link href="/work" className="btn-vc btn-vc-ghost btn-vc-on-dark">
             View Selected Work
           </Link>
@@ -34,7 +35,7 @@ export default function Hero() {
         <div className="container-vc hero-meta-row">
           <span>Studio &nbsp;·&nbsp; Est. 2025</span>
           <span className="hero-scroll"><span className="line"></span> Scroll</span>
-          <span>Booking projects · Q3 2026</span>
+          <span>Now booking · Q1 2027</span>
         </div>
       </div>
     </section>

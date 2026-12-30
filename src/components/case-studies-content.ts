@@ -11,38 +11,38 @@ export type CaseStudyContent = {
   problem: { title: string; body: string[] }
   approach: { title: string; body: string[]; figureCaption: string }
   stack: { title: string; body: string; chips: string[] }
-  outcome: { title: string; body: string[]; bullets: string[]; quote: string; quoteAttrib: string }
+  outcome: { title: string; body: string[]; bullets: string[]; quote?: string; quoteAttrib?: string }
   draftBanner?: boolean
 }
 
 export const CONTENT: Record<string, CaseStudyContent> = {
   'tribe': {
     slug: 'tribe',
-    metaTitle: 'Tribe — Mobile Fitness App on the App Stores',
-    metaDesc: 'Tribe is a peer-to-peer fitness app — now live on the app stores — connecting athletes for training sessions. Real-time matching, in-app chat, payment processing.',
-    eyebrow: 'Case Study · Now on the App Stores',
-    headline: 'Tribe — peer-to-peer fitness, ',
-    headlineEm: 'without the gym middleman',
+    metaTitle: 'Tribe — Training Community App on iOS and Android',
+    metaDesc: 'Tribe is a training app, live on the App Store and Google Play, that puts athletes, instructors and partner gyms in the same session. 22 sports, a weekly schedule and an episode series.',
+    eyebrow: 'Case Study · iOS and Android',
+    headline: 'Tribe — never train alone, ',
+    headlineEm: 'built around the session',
     headlineRest: '.',
-    lead: "A consumer fitness app — live on the app stores — that lets athletes find training partners, schedule sessions, chat in real time, and split costs. Designed for serious lifters who want a partner, not an app full of distractions.",
+    lead: "A training app that puts people in the same session: athletes looking for a group, instructors with open spots and the gyms that host them. Tribe is live on the App Store and Google Play, with a Spanish-first site, 22 sports and an episode series recorded in real sessions.",
     meta: [
-      { key: 'Type', val: 'Mobile App · App Stores' },
+      { key: 'Type', val: 'Mobile App · Marketing Site' },
       { key: 'Stack', val: 'Next.js · Supabase · Stripe' },
-      { key: 'Timeline', val: '[Replace with months]' },
-      { key: 'Status', val: 'Published & in active development' },
+      { key: 'Languages', val: 'Spanish · English' },
+      { key: 'Status', val: 'Live & in active development' },
     ],
     problem: {
-      title: 'Athletes already had every fitness app — except the one that mattered.',
+      title: 'Every fitness app counts reps. None of them finds you a group.',
       body: [
-        'Anyone who lifts seriously knows the truth: the right training partner doubles your results. They show up on the days you wouldn\'t, push you on the sets you\'d cut short, and turn solo work into a session worth driving to. The problem is finding them. Gyms are full of strangers; social media is full of influencers. There was no purpose-built tool to match training partners by goal, schedule, location, and skill level.',
-        'Existing fitness apps optimize for the wrong things — calorie counting, workout logging, social feeds. None of them solved the actual social-coordination problem at the heart of training.',
+        "Anyone who trains seriously knows the truth: the right people double your results. They show up on the days you wouldn't, push you on the sets you'd cut short, and turn solo work into a session worth traveling to. The problem is finding them. Gyms are full of strangers; social media is full of influencers.",
+        'Existing fitness apps optimize for the wrong things — calorie counting, workout logging, social feeds. None of them solve the coordination problem at the heart of training: who is running a session this week, where, and is there a spot for me.',
       ],
     },
     approach: {
-      title: 'Build the matching engine first; the app comes after.',
+      title: 'One community, four doors.',
       body: [
-        "The temptation with a consumer fitness product is to start with the visuals — onboarding flows, beautiful timelines, gamification. We started with the part that had to work first: matching. If two users with compatible goals, schedules, and locations couldn't find each other within seconds of opening the app, nothing else mattered.",
-        'The architecture began with a Postgres schema that modeled training preferences as a multi-dimensional profile (goals, lift maxes, schedule windows, geographic radius, experience level), and a search layer that returned ranked matches in real time. Once that was solid, the rest of the app — chat, scheduling, payments — was built on top of a foundation that was already fast.',
+        'The product is organized around the session rather than the feed. Athletes find a group near them and come back to it each week. Instructors publish their classes with open spots. Gyms keep their instructors and schedule in one place. Each audience gets its own door into the same product, and the site says so on the first scroll.',
+        'The marketing site was rebuilt to match: Spanish first with English one tap away, a sports index that reads like a poster, a weekly schedule with open spots, and instructors shown with a name and a face. Tribe.TV adds full episodes recorded in real sessions, and Tribe.OS, an operations tool for instructors and gyms, is in development.',
       ],
       figureCaption: 'Fig. 01 — Tribe in production',
     },
@@ -52,20 +52,66 @@ export const CONTENT: Record<string, CaseStudyContent> = {
       chips: ['Next.js 14', 'TypeScript', 'Supabase', 'PostgreSQL', 'Stripe Connect', 'Resend', 'Tailwind', 'Vercel'],
     },
     outcome: {
-      title: 'A platform built to grow with the community.',
+      title: 'Live on both stores, and still growing.',
       body: [
-        'The current build supports user accounts, profile-based matching, in-app chat, scheduling, and Stripe Connect for cost-sharing between paired users. The architecture is built to extend — group sessions, coach marketplace, gym partnerships — without touching the matching engine that the rest of the product sits on.',
+        'Tribe is published on the App Store and Google Play and free for athletes and instructors. The app lists 22 sports, a weekly schedule of sessions with open spots, and the gyms and partners behind them. The architecture is built to extend, so Tribe.TV and Tribe.OS sit beside the core product without replacing it.',
       ],
       bullets: [
-        'Live on the app stores — full review process completed and shipped',
-        'Real-time match results in under 200ms median, even at projected scale',
-        'End-to-end Stripe Connect for split-payment training sessions',
-        'Full audit log for every account action — supports moderation and dispute resolution',
+        'Live on the App Store and Google Play, with the full review process completed',
+        '22 sports in the app, with three gyms and partners on board',
+        'A weekly schedule of sessions with open spots, led by named instructors',
+        'Tribe.TV: full episodes recorded in real sessions',
+        'Spanish first, with English one tap away',
       ],
-      quote: '[Replace with founder quote — what was the moment Vencer earned the trust to ship this?]',
-      quoteAttrib: '— [Founder name], Tribe',
     },
-    draftBanner: true,
+  },
+  'fundacion-masemia': {
+    slug: 'fundacion-masemia',
+    metaTitle: 'Fundación Masemia — Bilingual Nonprofit Site',
+    metaDesc: 'A community foundation’s website: the promise to donors up front, stories told by the people in them, four programs and seven ways to give. Spanish first, with English one tap away.',
+    eyebrow: 'Case Study · Nonprofit · Bilingual',
+    headline: 'Fundación Masemia — a foundation’s work, ',
+    headlineEm: 'told by the people living it',
+    headlineRest: '.',
+    lead: 'A Christian community foundation that works with children, young people and families through education, sport, music and community. The site puts its promise to donors first, lets the community speak for the work, and offers seven ways to give.',
+    meta: [
+      { key: 'Type', val: 'Nonprofit · Community Foundation' },
+      { key: 'Stack', val: 'HTML · CSS · JavaScript' },
+      { key: 'Languages', val: 'Spanish · English' },
+      { key: 'Status', val: 'Live · masemia.org' },
+    ],
+    problem: {
+      title: 'A donor decides in one visit whether to trust you.',
+      body: [
+        'People give to organizations they trust, and trust is hard to build from far away. The foundation is small by design: no offices and no administrative salaries. That is exactly why its promise is credible, and exactly why the site has to show the work rather than describe it.',
+        'The audience is also split. Families and local partners read Spanish; many supporters read English. Both had to feel like the site was written for them.',
+      ],
+    },
+    approach: {
+      title: 'Lead with the promise, then the people.',
+      body: [
+        'The home page opens with a single commitment: donations go directly to the children. Right below it, the site explains how that is checked each year: every activity is documented, families speak in their own words, and the figures are published.',
+        'From there the work is told through people. Three stories, one for each pillar of the foundation, sit ahead of the program descriptions. The numbers are set in large serif type so they read as milestones rather than marketing, and the giving page lays out seven paths, from a monthly donation to giving materials or time, so a supporter can choose the one that fits.',
+      ],
+      figureCaption: 'Fig. 01 — Fundación Masemia in production',
+    },
+    stack: {
+      title: 'Small on purpose.',
+      body: 'Ten hand-coded pages, one stylesheet and one script. There is no framework to update and nothing to patch, so the site stays fast and costs almost nothing to keep online.',
+      chips: ['HTML', 'CSS', 'JavaScript', 'ES / EN toggle', 'Responsive', 'Vercel'],
+    },
+    outcome: {
+      title: 'A site the foundation can point any donor to.',
+      body: [
+        'The site is live at masemia.org: the story, the founder, four programs, three personal stories, ways to give and a contact page. A supporter can read it in Spanish or English and reach a way to give from any page.',
+      ],
+      bullets: [
+        'Spanish first, with an English toggle in the header',
+        'Seven ways to give, from a monthly donation to giving materials or time',
+        'Three personal stories, one for each pillar of the work',
+        'A transparency commitment stated on the home page',
+      ],
+    },
   },
   'alisca-law': {
     slug: 'alisca-law',

@@ -1,6 +1,7 @@
 import Navbar from '@/components/Navbar'
 import Hero from '@/components/Hero'
 import Marquee from '@/components/Marquee'
+import ProofStrip from '@/components/ProofStrip'
 import FeaturedCallout from '@/components/FeaturedCallout'
 import Services from '@/components/Services'
 import Portfolio from '@/components/Portfolio'
@@ -14,6 +15,7 @@ export default function Home() {
       <Navbar />
       <Hero />
       <Marquee />
+      <ProofStrip />
       <FeaturedCallout />
       <Services variant="home-preview" />
       <Portfolio variant="home-preview" />
